@@ -1,0 +1,37 @@
+<Window x:Class="MiniBrowser.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="MiniBrowser" Height="700" Width="1100"
+        Loaded="Window_Loaded">
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Click="Back_Click">◀</Button>
+            <Button Click="Forward_Click">▶</Button>
+            <Button Click="Reload_Click">↻</Button>
+            <Button Click="Home_Click">Home</Button>
+            <Separator/>
+            <TextBox Name="AddressBar" Width="650" KeyDown="AddressBar_KeyDown" />
+            <Button Click="Go_Click">Go</Button>
+            <Separator/>
+            <Button Click="NewTab_Click">+ Tab</Button>
+            <Button Click="CloseTab_Click">✕ Tab</Button>
+        </ToolBar>
+
+        <TabControl Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+            <TabItem Header="New Tab">
+                <Grid>
+                    <wv2:WebView2 Name="Browser" NavigationCompleted="Browser_NavigationCompleted"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch" />
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Name="StatusText" Text="Ready"/>
+            </StatusBarItem>
+        </StatusBar>
+    </DockPanel>
+</Window>
